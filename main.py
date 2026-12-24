@@ -76,7 +76,7 @@ def id_indicator(id: int, db: Session = Depends(get_db), current_user: User = De
 
 @app.post("/api/cases", status_code=201, response_model=CaseResponse)
 def create_case(case: CaseCreate, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    new_case = Case(title = case.title, description = case.description, severity = case.severity)
+    new_case = Case(title = case.title, description = case.description, severity = case.severity, status = "OPEN", assigned_to = current_user.id)
     db.add(new_case)
     db.commit()
     db.refresh(new_case)

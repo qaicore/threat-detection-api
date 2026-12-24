@@ -8,4 +8,4 @@ def test_register():
 def test_login():
     client.post("/auth/register", json={"email": "test@test.com", "password": "testpass"})
     response = client.post("/auth/login", json={"email": "test@test.com", "password": "testpass"})
-    assert response.json().startswith("ey")
+    assert response.json()["access_token"].startswith("ey")
